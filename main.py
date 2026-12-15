@@ -36,8 +36,9 @@ def _primes_upto(limit):
 
 
 _PRIMES = _primes_upto(1009)
-SMALL = [p for p in _PRIMES if 2 < p <= 251]
-CHUNK_PRIMES = [p for p in _PRIMES if p > 251]
+# Tuples: iterated in the hot strip loop, never mutated.
+SMALL = tuple(p for p in _PRIMES if 2 < p <= 251)
+CHUNK_PRIMES = tuple(p for p in _PRIMES if p > 251)
 CHUNK_P = 1
 for _p in CHUNK_PRIMES:
     CHUNK_P *= _p
